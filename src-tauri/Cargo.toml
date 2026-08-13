@@ -1,0 +1,38 @@
+[package]
+name = "osu-hub"
+version = "0.1.0"
+description = "Lightweight osu!lazer replay analyzer"
+authors = ["OSU Hub"]
+edition = "2021"
+
+[lib]
+name = "osu_hub_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+lzma-rs = "0.3"
+md5 = "0.8"
+notify = "8.2"
+rusqlite = { version = "0.40", default-features = false, features = ["bundled"] }
+walkdir = "2.5"
+keyring = { version = "3.6", features = ["windows-native"] }
+ureq = { version = "2.12", features = ["json"] }
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
